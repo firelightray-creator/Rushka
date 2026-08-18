@@ -1,3 +1,5 @@
+import { Platform } from "react-native";
+
 export type PartnerOffer = {
   id: string;
   eyebrow: string;
@@ -51,6 +53,7 @@ export const partnerOffers: PartnerOffer[] = offerSlots
     url: offer.url,
   }));
 
-export const proCheckoutUrl = safeHttpsUrl(
-  process.env.EXPO_PUBLIC_PRO_CHECKOUT_URL,
-);
+export const proCheckoutUrl =
+  Platform.OS === "web"
+    ? safeHttpsUrl(process.env.EXPO_PUBLIC_PRO_CHECKOUT_URL)
+    : null;

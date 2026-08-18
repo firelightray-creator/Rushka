@@ -57,10 +57,12 @@ export function SubscriptionDetailModal({
     month: "long",
     year: "numeric",
   }).format(parseLocalDate(subscription.nextCharge));
+  const subscriptionId = subscription.id;
+  const subscriptionName = subscription.name;
 
   function confirmDelete() {
     Alert.alert(
-      `Удалить «${subscription?.name}»?`,
+      `Удалить «${subscriptionName}»?`,
       "История этой подписки будет удалена с устройства.",
       [
         { text: "Отмена", style: "cancel" },
@@ -68,7 +70,7 @@ export function SubscriptionDetailModal({
           text: "Удалить",
           style: "destructive",
           onPress: () => {
-            onDelete(subscription.id);
+            onDelete(subscriptionId);
             onClose();
           },
         },
@@ -78,7 +80,7 @@ export function SubscriptionDetailModal({
 
   function findCancellationHelp() {
     const query = encodeURIComponent(
-      `как отменить подписку ${subscription?.name ?? ""}`,
+      `как отменить подписку ${subscriptionName}`,
     );
     void Linking.openURL(`https://www.google.com/search?q=${query}`);
   }

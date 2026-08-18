@@ -288,7 +288,7 @@ function BottomNavigation({
 export default function App() {
   return (
     <SafeAreaProvider>
-      <StatusBar backgroundColor={colors.background} style="dark" />
+      <StatusBar style="dark" />
       <View style={styles.root}>
         <AppContent />
       </View>

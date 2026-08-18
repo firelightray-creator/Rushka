@@ -240,7 +240,11 @@ export function InsightsScreen({
       {proCheckoutUrl && (
         <Pressable
           accessibilityRole="button"
-          onPress={() => void Linking.openURL(proCheckoutUrl)}
+          onPress={() => {
+            if (proCheckoutUrl) {
+              void Linking.openURL(proCheckoutUrl);
+            }
+          }}
           style={({ pressed }) => [
             styles.proCard,
             pressed && styles.pressed,
