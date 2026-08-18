@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "До списания",
+    "slug": "do-spisaniya",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "scheme": "dospisaniya",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.rushka.dospisaniya"
+    },
+    "android": {
+      "package": "app.rushka.dospisaniya",
+      "adaptiveIcon": {
+        "backgroundColor": "#EAFBF2"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "name": "До списания",
+      "shortName": "До списания",
+      "description": "Бесплатный контроль подписок и напоминания до списаний",
+      "themeColor": "#0E7A53",
+      "backgroundColor": "#F4F7F5",
+      "display": "standalone"
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "defaultChannel": "renewals",
+          "color": "#0E7A53"
+        }
+      ],
+      "expo-status-bar",
+      "expo-localization"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": ""
+      }
+    }
+  }
+}
